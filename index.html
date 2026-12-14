@@ -142,7 +142,7 @@
 body{padding-bottom:calc(80px + env(safe-area-inset-bottom));font-size:15px}.top{padding:calc(12px + env(safe-area-inset-top)) 17px 11px;background:var(--bg)}.top h1{font-size:24px}.top .brand{font-size:10px}.top .dl{font-size:11px}main{padding:15px;max-width:740px} .card,.k,.tile{border-radius:16px;padding:14px} .card .t{font-size:16px}.card .m,.m{font-size:12px;color:var(--dim);line-height:1.5}.k .l{font-size:10px}.k .sb{font-size:10px}.k .val{font-size:22px}.k .val small{font-size:10px}h2.st{font-size:19px}label{font-size:10px}input,select,textarea{font-size:16px;padding:10px}button{touch-action:manipulation}.ck{width:32px;height:32px;background:transparent}.ck.done{background:var(--sage)}nav button{min-height:53px}.v2hero{padding:18px;background:radial-gradient(ellipse at top right,#383126 0,transparent 70%),var(--c);border:1px solid #51483a;border-radius:20px;margin:10px 0}.v2hero h2{font-family:var(--fd);font-size:26px;line-height:1.2;margin:7px 0 9px}.v2eyebrow{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700}.v2metrics{margin:10px 0}.v2metrics .k{padding:11px;min-width:0}.v2metrics input{margin-top:4px;padding:6px}.v2metrics .gh{padding:5px;font-size:10px;margin-top:4px}.v2line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.v2line:last-child{border-bottom:0}.v2lt{flex:1;min-width:0;overflow-wrap:anywhere}.v2lt small{display:block;color:var(--gold);font-size:11px;margin-top:3px}.v2prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0}.v2pray{color:var(--dim);background:var(--r);border:1px solid var(--line);border-radius:10px;padding:9px 2px;display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0;font-size:11px}.v2pray b{font-size:21px}.v2pray.checked{color:var(--sage);border-color:var(--sage)}.v2pray small{font-size:9px}.v2tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.v2tiles .tile{min-height:94px}.v2tiles .ti{color:var(--gold)}.v2details{margin:15px 0}.v2details summary{padding:15px;border:1px solid var(--line);border-radius:14px;color:var(--gold);cursor:pointer;margin-bottom:12px}.v2set{display:grid;grid-template-columns:24px 1fr 1fr;gap:8px;align-items:center;margin-top:8px}.v2food{font-size:15px;line-height:1.7;margin:10px 0}.v2food+p{margin-top:8px}.v2hero .fr>div{min-width:0} .v2hero .fr{margin-top:10px}.v2hero .bt{height:8px} @media(max-width:360px){main{padding:10px}.v2metrics .k{padding:7px}.k .val{font-size:18px}.v2pray span{font-size:9px}}
 .v2quick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.v2quick .gh{padding:10px;color:var(--gold);font-size:12px;background:var(--c)}
 </style>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><style> .tx522{align-items:flex-start;flex-wrap:wrap;gap:8px}.tx522>div:first-child{flex:1 1 190px!important;min-width:0;word-break:normal;overflow-wrap:anywhere}.tx522>button.sec{width:auto;flex:0 0 auto;margin:0;padding:8px 14px}.tx522 .m{word-break:normal;overflow-wrap:anywhere}.a522row{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.a522actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.a522actions button{flex:1 1 95px;width:auto}.inv522{width:100%;text-align:start;display:flex;align-items:center;gap:12px;padding:15px;background:var(--c);color:var(--text);border:1px solid var(--line);border-radius:14px;margin:8px 0;font:inherit}.inv522>span{flex:1;min-width:0}.inv522 small{display:block;color:var(--dim);margin-top:5px}.release522{font-size:11px;color:var(--dim);margin:8px 0}</style></head>
 <body>
 
 <div class="top">
@@ -2220,7 +2220,7 @@ function v2render(){if(!curDate)return;const x=v2(),d=v2day(),h=S.health[curDate
 function v2report(){let x=v2(),keys=Object.keys(x.days).filter(k=>k<=T()).sort().slice(-7),logs=keys.map(k=>x.days[k]),hs=keys.map(k=>S.health[k]||{}),sleep=hs.map(h=>h.sleep).filter(v=>typeof v==='number'),w=hs.map(h=>h.water).filter(v=>typeof v==='number');return `<div class="card"><div class="t">Personal routine · recent 7 recorded days</div><div class="kg3" style="margin-top:10px"><div class="k"><div class="l">Sessions</div><div class="val s">${logs.filter(d=>d.checks.train).length}</div></div><div class="k"><div class="l">Avg sleep</div><div class="val">${sleep.length?(sleep.reduce((a,b)=>a+b,0)/sleep.length).toFixed(1)+'h':'—'}</div></div><div class="k"><div class="l">Avg water</div><div class="val">${w.length?(w.reduce((a,b)=>a+b,0)/w.length).toFixed(1)+'L':'—'}</div></div></div><div class="m">Only recorded days; separate from legacy task score.</div></div>`;}
 function v2calendar(){const d=curDate.replaceAll('-',''),lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//My Life//V2//EN'];let next=new Date(curDate+'T12:00:00');next.setDate(next.getDate()+1);const c=v2().config,pr=v2().prayer[[curDate,c.city,c.country,c.method].join('|')]||{};const events=[...v2timeline(),...PRAYER_NAMES.filter(n=>/^\d{2}:\d{2}/.test(pr[n]||'')).map(n=>['prayer-'+n,pr[n].slice(0,5),n])];for(const [k,t,n] of events){const dt=(k==='prep'||k==='sleep')&&t<'06:00'?localDate(next).replaceAll('-',''):d;lines.push('BEGIN:VEVENT','UID:'+curDate+'-'+k+'@mylife','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'').slice(0,16),'DTSTART:'+dt+'T'+t.replace(':','')+'00','SUMMARY:'+n.replace(/[,;\\]/g,' '),'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:My Life reminder','END:VALARM','END:VEVENT');}lines.push('END:VCALENDAR');dl('my-life-'+curDate+'.ics',lines.join('\r\n'),'text/calendar');}
 
-if(location.protocol==='https:'||location.hostname==='localhost'){if(location.hostname!=='mylife.local'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);}
+if(location.protocol==='https:'||location.hostname==='localhost'){if(location.hostname!=='mylife.local'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(console.warn);}
 
 /* My Life flexible nutrition + fixtures. Load before load() in existing app. */
 (()=>{
@@ -2261,16 +2261,19 @@ v2render=function(){oldRender();if(!$('v2-nutrition')||!$('v2-dashboard'))return
 })();
 
 </script>
-<script src="./v3.js"></script>
-<script src="./final.js"></script>
-<script src="./v4.js"></script>
-<script src="./v42.js"></script>
-<script src="./v5.js"></script>
-<script src="./fitness51.js"></script>
-<script src="./workspace51.js"></script>
-<script src="./navigation511.js"></script>
-<script src="./economy52.js"></script>
-<script src="./interaction521.js"></script>
+<script src="./v3.js?v=522b"></script>
+<script src="./final.js?v=522b"></script>
+<script src="./v4.js?v=522b"></script>
+<script src="./v42.js?v=522b"></script>
+<script src="./v5.js?v=522b"></script>
+<script src="./fitness51.js?v=522b"></script>
+<script src="./workspace51.js?v=522b"></script>
+<script src="./navigation511.js?v=522b"></script>
+<script src="./economy52.js?v=522b"></script>
+<script src="./interaction521.js?v=522b"></script>
+<script src="./repair522.js?v=522b"></script>
+<script src="./completion522.js?v=522b"></script>
+<script src="./indicators522.js?v=522b"></script>
 <script>
 load();
 </script>

@@ -1,0 +1,24 @@
+{
+  "fuel": {
+    "values": {
+      "diesel": 20.5,
+      "petrol80": 20.75,
+      "petrol92": 22.25,
+      "petrol95": 24
+    },
+    "source": "https://www.petroleum.gov.eg/ar-eg/Pages/HomePage.aspx?ItemID=300",
+    "observedAt": "2026-12-14",
+    "changedAt": null
+  },
+  "policy": {
+    "values": {
+      "deposit": 20,
+      "lending": 21
+    },
+    "source": "https://www.cbe.org.eg/en/markets",
+    "observedAt": "2026-12-14",
+    "changedAt": null
+  },
+  "errors": {},
+  "attemptedAt": null
+}
